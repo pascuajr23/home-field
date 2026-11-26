@@ -23,7 +23,7 @@ function renderCard(container) {
   const href = appHref(container);
   const isRunning = container.state === "running";
   const card = document.createElement(href ? "a" : "article");
-  card.className = `app-card glass${isRunning ? "" : " is-stopped"}`;
+  card.className = `app-card${isRunning ? " is-running" : " is-stopped"}`;
   if (href) {
     card.href = href;
     card.target = "_blank";
@@ -149,7 +149,9 @@ window.setInterval(refresh, refreshInterval);
 
 const themeToggle = document.querySelector("#theme-toggle");
 themeToggle.addEventListener("click", () => {
-  const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+  const current = document.documentElement.dataset.theme
+    || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  const next = current === "dark" ? "light" : "dark";
   document.documentElement.dataset.theme = next;
   localStorage.setItem("docker-field-theme", next);
 });
