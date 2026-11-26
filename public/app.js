@@ -49,7 +49,7 @@ function renderCard(container) {
   top.append(badge, glyph);
 
   const name = document.createElement("h3");
-  name.textContent = escapeText(container.name);
+  name.textContent = container.name;
   const image = document.createElement("p");
   image.className = "image-name";
   image.textContent = container.image;
