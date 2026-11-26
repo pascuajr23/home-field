@@ -8,6 +8,8 @@ const assets = new Map([
   ["/", ["index.html", "text/html; charset=utf-8"]],
   ["/style.css", ["style.css", "text/css; charset=utf-8"]],
   ["/app.js", ["app.js", "text/javascript; charset=utf-8"]],
+  ["/logo-light.png", ["logo-light.png", "image/png"]],
+  ["/logo-dark.png", ["logo-dark.png", "image/png"]],
 ]);
 
 function isValidHref(value) {
@@ -31,7 +33,7 @@ export function mapContainers(containers) {
       return {
         id: container.Id,
         name: labels["homepage.name"] || container.Names?.[0]?.replace(/^\//, "") || container.Id.slice(0, 12),
-        group: labels["homepage.group"] || labels["com.docker.compose.project"] || "Containers",
+        group: labels["homepage.group"] || "Containers",
         state: container.State || "unknown",
         status: container.Status || container.State || "Unknown",
         port: port?.PublicPort ?? null,

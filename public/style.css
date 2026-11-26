@@ -132,15 +132,14 @@ a { color: inherit; }
   text-transform: uppercase;
 }
 
-.brand-mark {
-  display: grid;
-  width: 30px;
-  height: 30px;
-  place-items: center;
-  border-radius: 50%;
-  background: var(--ink);
-  color: var(--bg);
-  font: 500 16px/1 var(--serif);
+.brand-logo { width: 32px; height: 32px; object-fit: contain; }
+.only-dark { display: none; }
+:root[data-theme="dark"] .only-dark { display: block; }
+:root[data-theme="dark"] .only-light { display: none; }
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .only-dark { display: block; }
+  :root:not([data-theme="light"]) .only-light { display: none; }
 }
 
 .sync-state {
@@ -400,7 +399,7 @@ a.app-card.is-stopped:hover, a.app-card.is-stopped:focus-visible {
 @media (max-width: 640px) {
   .topbar { top: 8px; width: calc(100% - 20px); min-height: 52px; margin-top: 8px; padding: 7px 10px 7px 13px; }
   .wordmark { gap: 7px; font-size: 8px; }
-  .brand-mark { width: 27px; height: 27px; }
+  .brand-logo { width: 28px; height: 28px; }
   .sync-state { gap: 6px; font-size: 7px; letter-spacing: .06em; }
   .theme-toggle { width: 32px; height: 32px; }
   main { padding: 0 10px; }

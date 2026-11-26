@@ -119,7 +119,7 @@ services:
       homepage.hide: "true"
 ```
 
-Without labels, the dashboard uses the container name, then the Compose project name as its group. The first published port is used for an automatically generated link. Containers without a published port remain visible but have no link.
+By default, containers from every Compose project appear together in one `Containers` group. Add `homepage.group` only when you want to intentionally split containers into custom groups. Without labels, the dashboard uses each container's name. The first published port is used for an automatically generated link. Containers without a published port remain visible but have no link.
 
 Containers are checked every 10 seconds while the page is visible. Search filters the discovered list locally. Theme choice is saved in this browser.
 

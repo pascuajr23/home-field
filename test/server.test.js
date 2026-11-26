@@ -6,7 +6,7 @@ import os from "node:os";
 import path from "node:path";
 import { createServer, mapContainers } from "../server.js";
 
-test("maps Docker containers to grouped apps and leaves stopped containers visible", () => {
+test("groups Compose containers together by default and respects explicit groups", () => {
   const result = mapContainers([
     {
       Id: "abc123456789",
@@ -18,6 +18,15 @@ test("maps Docker containers to grouped apps and leaves stopped containers visib
       Labels: { "com.docker.compose.project": "media" },
     },
     {
+      Id: "ghi123456789",
+      Names: ["/beta"],
+      Image: "example/beta:latest",
+      State: "running",
+      Status: "Up 3 minutes",
+      Ports: [],
+      Labels: { "com.docker.compose.project": "tools" },
+    },
+    {
       Id: "def123456789",
       Names: ["/alpha"],
       Image: "example/alpha:latest",
@@ -27,15 +36,16 @@ test("maps Docker containers to grouped apps and leaves stopped containers visib
       Labels: { "homepage.name": "Alpha App", "homepage.group": "Media" },
     },
     {
-      Id: "ghi123456789",
+      Id: "jkl123456789",
       Names: ["/hidden"],
       Labels: { "homepage.hide": "true" },
     },
   ]);
 
   assert.deepEqual(result.map(({ name, group, state, port, href }) => ({ name, group, state, port, href })), [
+    { name: "beta", group: "Containers", state: "running", port: null, href: null },
+    { name: "zeta", group: "Containers", state: "exited", port: null, href: null },
     { name: "Alpha App", group: "Media", state: "running", port: 8080, href: null },
-    { name: "zeta", group: "media", state: "exited", port: null, href: null },
   ]);
 });
 
@@ -83,6 +93,13 @@ test("serves discovered containers by making a read-only Docker API request", as
     assert.equal(page.status, 200);
     assert.match(page.headers.get("content-security-policy"), /frame-ancestors 'none'/);
     assert.match(await page.text(), /Everything<br>running <em>together\.<\/em>/);
+
+    for (const logoPath of ["/logo-light.png", "/logo-dark.png"]) {
+      const logo = await fetch(`http://127.0.0.1:${address.port}${logoPath}`);
+      assert.equal(logo.status, 200);
+      assert.equal(logo.headers.get("content-type"), "image/png");
+      assert.ok((await logo.arrayBuffer()).byteLength > 0);
+    }
 
     const response = await fetch(`http://127.0.0.1:${address.port}/api/containers`);
 
