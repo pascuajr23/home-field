@@ -1,6 +1,6 @@
 services:
   docker-field:
-    image: ghcr.io/YOUR_GITHUB_OWNER/YOUR_REPOSITORY:latest
+    image: ghcr.io/pascuajr23/home-field:latest
     pull_policy: always
     restart: unless-stopped
     ports:

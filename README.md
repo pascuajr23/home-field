@@ -2,27 +2,108 @@
 
 A self-hosted homepage that discovers every Docker container, including stopped ones. Running containers with a published port get a link automatically. Add a `homepage.href` label to link an app through a reverse proxy or custom domain.
 
-## Run with Docker Compose
+## Deploy with Docker Compose
 
-Set `image` in `compose.yaml` to the GHCR image published by this repository:
-`ghcr.io/<owner>/<repository>:latest`. Then run:
+### 1. Publish the image
+
+The GitHub Actions workflow runs tests, builds the Docker image, and publishes it to GitHub Container Registry (GHCR) when code is pushed to GitHub. Wait for the **Publish Docker image** workflow to finish successfully before deploying.
+
+- Pushes to the default branch publish `ghcr.io/pascuajr23/home-field:latest`.
+- Git tags publish an image with the same tag.
+- Each build also publishes an image tagged with its commit SHA.
+- Pull requests run tests and build the image without publishing it.
+
+The workflow needs the repository's Actions feature enabled. It grants `GITHUB_TOKEN` the `packages: write` permission to publish the package.
+
+GHCR packages are private by default in some cases. To pull without logging in, open the package's settings on GitHub and change its visibility to **Public**. Otherwise, sign in on the server with a GitHub personal access token that has `read:packages`:
+
+```sh
+docker login ghcr.io --username YOUR_GITHUB_USERNAME
+```
+
+Docker prompts for the token; do not put it directly in a shell command or commit it to a file.
+
+### 2. Prepare the server
+
+Install Docker Engine and the Docker Compose plugin on the Linux server. From your local repository checkout, copy the Compose file to the server:
+
+```sh
+# Run these commands on your computer, from the repository directory.
+ssh YOUR_USER@YOUR_SERVER 'mkdir -p ~/docker-field'
+scp compose.yaml YOUR_USER@YOUR_SERVER:~/docker-field/
+ssh YOUR_USER@YOUR_SERVER
+cd ~/docker-field
+```
+
+The Compose file is already configured to pull `ghcr.io/pascuajr23/home-field:latest`. It does not build the image on the server.
+
+### 3. Grant access to the Docker socket
+
+The app runs as an unprivileged user and needs the numeric group ID of the host's Docker socket. Create `.env` with that ID:
+
+```sh
+printf 'DOCKER_GID=%s\n' "$(stat -c '%g' /var/run/docker.sock)" > .env
+```
+
+This stores the host socket's group ID for Compose; it may not be `999`. If `.env` already exists, update its `DOCKER_GID` value without overwriting other settings. `.env` is ignored by Git. Compose adds this group to the container when it is recreated. Do not make the socket world-writable; although the app only sends a read-only Docker API request, access to the Docker socket is highly privileged.
+
+### 4. Start the app
+
+```sh
+docker compose pull
+docker compose up -d
+docker compose ps
+docker compose logs -f docker-field
+```
+
+By default, the app is available at `http://localhost:3000` on the server only. Press `Ctrl+C` to stop following logs; the app continues running.
+
+The default port binding in `compose.yaml` is loopback-only:
+
+```yaml
+ports:
+  - "127.0.0.1:3000:3000"
+```
+
+Keep this binding if an authenticated reverse proxy on the same host will provide remote access. To expose the app directly over a private network such as Tailscale, bind to the server's private interface address and choose a host port, for example:
+
+```yaml
+ports:
+  - "YOUR_SERVER_TAILSCALE_IP:1273:3000"
+```
+
+Replace `YOUR_SERVER_TAILSCALE_IP` with the address assigned to that server. Then access `http://YOUR_SERVER_TAILSCALE_IP:1273`. Avoid binding this Docker-socket-enabled dashboard to a public interface without an authenticated proxy and appropriate firewall rules.
+
+### Update to a newer image
+
+After the GitHub Actions workflow has published the new image, run this in the deployment directory:
 
 ```sh
 docker compose pull
 docker compose up -d
 ```
 
-Open `http://localhost:3000`. The default port binding is loopback-only; put it behind your existing authenticated reverse proxy if you want to reach it remotely.
+Compose is configured with `pull_policy: always`, so `docker compose up -d` also checks for the latest image.
 
-Pushes to the default GitHub branch automatically build and publish `latest` to GitHub Container Registry. Git tags publish matching image tags, and every build also publishes a commit-SHA tag. The first published image may need to be made public in the repository's package settings, or the server must authenticate to GHCR before pulling it.
+### Troubleshooting Docker socket permissions
 
-On Linux, set `DOCKER_GID` to the group ID that owns the Docker socket, for example:
+If logs show `connect EACCES /var/run/docker.sock`, check the socket's group ID:
 
 ```sh
-DOCKER_GID="$(stat -c '%g' /var/run/docker.sock)" docker compose up -d
+stat -c '%A %u:%g %n' /var/run/docker.sock
 ```
 
-Do not solve socket permission issues by making the socket world-writable.
+Update `DOCKER_GID` in `.env` to the group ID shown after the colon, then recreate the container so the new supplementary group takes effect:
+
+```sh
+docker compose up -d --force-recreate
+```
+
+If it still fails, compare the container's groups and mounted socket:
+
+```sh
+docker compose exec docker-field sh -c 'id; ls -ln /var/run/docker.sock'
+```
 
 ## Container labels
 
