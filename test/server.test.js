@@ -95,8 +95,8 @@ test("serves discovered containers by making a read-only Docker API request", as
     assert.match(await page.text(), /Everything<br>running <em>together\.<\/em>/);
 
     for (const [assetPath, contentType] of [
-      ["/logo-light.png", "image/png"],
-      ["/logo-dark.png", "image/png"],
+      ["/assets/creers.png", "image/png"],
+      ["/assets/creer.png", "image/png"],
       ["/fonts/cormorant-garamond.woff2", "font/woff2"],
       ["/fonts/roboto-mono.woff2", "font/woff2"],
     ]) {

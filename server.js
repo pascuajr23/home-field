@@ -8,8 +8,8 @@ const assets = new Map([
   ["/", ["index.html", "text/html; charset=utf-8"]],
   ["/style.css", ["style.css", "text/css; charset=utf-8"]],
   ["/app.js", ["app.js", "text/javascript; charset=utf-8"]],
-  ["/logo-light.png", ["logo-light.png", "image/png"]],
-  ["/logo-dark.png", ["logo-dark.png", "image/png"]],
+  ["/assets/creers.png", ["assets/creers.png", "image/png"]],
+  ["/assets/creer.png", ["assets/creer.png", "image/png"]],
   ["/fonts/cormorant-garamond.woff2", ["fonts/cormorant-garamond.woff2", "font/woff2"]],
   ["/fonts/roboto-mono.woff2", ["fonts/roboto-mono.woff2", "font/woff2"]],
 ]);
