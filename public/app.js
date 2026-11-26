@@ -23,7 +23,7 @@ function renderCard(container) {
   const href = appHref(container);
   const isRunning = container.state === "running";
   const card = document.createElement(href ? "a" : "article");
-  card.className = `app-card${isRunning ? " is-running" : " is-stopped"}`;
+  card.className = `app-card ${href ? "is-clickable" : "is-unlinked"}`;
   if (href) {
     card.href = href;
     card.target = "_blank";

@@ -386,18 +386,14 @@ a.app-card:hover, a.app-card:focus-visible {
 .port-label { overflow: hidden; font-size: 7px; letter-spacing: .08em; opacity: .72; text-overflow: ellipsis; white-space: nowrap; }
 .card-arrow { font-size: 14px; line-height: 1; }
 
-.app-card.is-stopped {
+.app-card.is-unlinked {
   background: var(--cap);
   color: var(--cap-ink);
   box-shadow: inset 0 -4px 0 var(--cap-edge);
 }
 
-.app-card.is-stopped .status-dot { background: #a76d50; }
-.app-card.is-stopped .app-glyph { border-color: currentColor; }
-a.app-card.is-stopped:hover, a.app-card.is-stopped:focus-visible {
-  border-color: var(--cap-edge);
-  box-shadow: inset 0 -2px 0 var(--cap-edge), 0 0 0 2px color-mix(in srgb, var(--muted) 45%, transparent);
-}
+.state-badge:not(.is-running) .status-dot { background: #a76d50; }
+.app-card.is-unlinked .app-glyph { border-color: currentColor; }
 
 .message {
   padding: 30px 20px;
