@@ -10,6 +10,8 @@ const assets = new Map([
   ["/app.js", ["app.js", "text/javascript; charset=utf-8"]],
   ["/logo-light.png", ["logo-light.png", "image/png"]],
   ["/logo-dark.png", ["logo-dark.png", "image/png"]],
+  ["/fonts/cormorant-garamond.woff2", ["fonts/cormorant-garamond.woff2", "font/woff2"]],
+  ["/fonts/roboto-mono.woff2", ["fonts/roboto-mono.woff2", "font/woff2"]],
 ]);
 
 function isValidHref(value) {

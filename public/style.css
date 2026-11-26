@@ -1,73 +1,88 @@
+@font-face {
+  font-family: "Cormorant Garamond";
+  src: url("/fonts/cormorant-garamond.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Roboto Mono";
+  src: url("/fonts/roboto-mono.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 700;
+  font-display: swap;
+}
+
 :root {
   color-scheme: light;
   --bg: #f3efe6;
-  --ink: #171913;
-  --muted: #73756d;
-  --line: rgba(23, 25, 19, .12);
-  --glass: rgba(255, 255, 255, .46);
-  --glass-strong: rgba(255, 255, 255, .74);
-  --rim: rgba(255, 255, 255, .8);
-  --rim-soft: rgba(255, 255, 255, .28);
-  --sheen: rgba(255, 255, 255, .34);
-  --green: #537b25;
+  --ink: #0b0c0a;
+  --muted: #5f625b;
+  --line: rgba(11, 12, 10, .12);
+  --glass: rgba(250, 248, 242, .42);
+  --glass-strong: rgba(250, 248, 242, .74);
+  --rim: rgba(255, 255, 255, .75);
+  --rim-soft: rgba(255, 255, 255, .22);
+  --sheen: rgba(255, 255, 255, .3);
+  --green: #3f7a00;
   --accent: #c6f36b;
   --key: #c6f36b;
-  --key-ink: #171b0d;
+  --key-ink: #0b0f05;
   --key-edge: #9fcc45;
-  --cap: #e3e1da;
-  --cap-ink: #484a43;
-  --cap-edge: #c4c2b9;
+  --cap: #e1e0da;
+  --cap-ink: #3a3a3a;
+  --cap-edge: #b9b8b1;
   --field:
-    radial-gradient(52% 43% at 12% 9%, rgba(198, 243, 107, .38), transparent 78%),
-    radial-gradient(46% 48% at 88% 18%, rgba(169, 184, 255, .3), transparent 78%),
-    radial-gradient(44% 48% at 56% 100%, rgba(244, 208, 170, .24), transparent 82%),
+    radial-gradient(60% 70% at 18% 20%, #c6f36b 0%, transparent 70%),
+    radial-gradient(55% 60% at 85% 75%, #a9b8ff 0%, transparent 70%),
     var(--bg);
-  --serif: "Iowan Old Style", "Baskerville", "Palatino Linotype", Garamond, Georgia, serif;
-  --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  --serif: "Cormorant Garamond", "Apple Garamond", Garamond, Georgia, serif;
+  --mono: "Roboto Mono", ui-monospace, monospace;
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     color-scheme: dark;
-    --bg: #090a09;
-    --ink: #f1f0e9;
-    --muted: #989b91;
-    --line: rgba(241, 240, 233, .13);
-    --glass: rgba(18, 19, 17, .62);
-    --glass-strong: rgba(18, 19, 17, .88);
-    --rim: rgba(255, 255, 255, .16);
-    --rim-soft: rgba(255, 255, 255, .07);
-    --sheen: rgba(255, 255, 255, .08);
+    --bg: #050607;
+    --ink: #f1f2ee;
+    --muted: #8d9188;
+    --line: rgba(241, 242, 238, .12);
+    --glass: rgba(10, 11, 12, .34);
+    --glass-strong: rgba(14, 15, 16, .72);
+    --rim: rgba(255, 255, 255, .24);
+    --rim-soft: rgba(255, 255, 255, .06);
+    --sheen: rgba(255, 255, 255, .07);
     --green: #c6f36b;
-    --cap: #22231f;
-    --cap-ink: #d3d4cc;
-    --cap-edge: #363831;
+    --cap: #25272a;
+    --cap-ink: #f1f2ee;
+    --cap-edge: #414449;
     --field:
-      radial-gradient(52% 43% at 12% 9%, rgba(71, 94, 31, .3), transparent 78%),
-      radial-gradient(46% 48% at 88% 18%, rgba(45, 54, 100, .28), transparent 78%),
-      #090a09;
+      radial-gradient(60% 70% at 18% 20%, #2c4207 0%, transparent 70%),
+      radial-gradient(55% 60% at 85% 75%, #182452 0%, transparent 70%),
+      #050607;
   }
 }
 
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --bg: #090a09;
-  --ink: #f1f0e9;
-  --muted: #989b91;
-  --line: rgba(241, 240, 233, .13);
-  --glass: rgba(18, 19, 17, .62);
-  --glass-strong: rgba(18, 19, 17, .88);
-  --rim: rgba(255, 255, 255, .16);
-  --rim-soft: rgba(255, 255, 255, .07);
-  --sheen: rgba(255, 255, 255, .08);
+  --bg: #050607;
+  --ink: #f1f2ee;
+  --muted: #8d9188;
+  --line: rgba(241, 242, 238, .12);
+  --glass: rgba(10, 11, 12, .34);
+  --glass-strong: rgba(14, 15, 16, .72);
+  --rim: rgba(255, 255, 255, .24);
+  --rim-soft: rgba(255, 255, 255, .06);
+  --sheen: rgba(255, 255, 255, .07);
   --green: #c6f36b;
-  --cap: #22231f;
-  --cap-ink: #d3d4cc;
-  --cap-edge: #363831;
+  --cap: #25272a;
+  --cap-ink: #f1f2ee;
+  --cap-edge: #414449;
   --field:
-    radial-gradient(52% 43% at 12% 9%, rgba(71, 94, 31, .3), transparent 78%),
-    radial-gradient(46% 48% at 88% 18%, rgba(45, 54, 100, .28), transparent 78%),
-    #090a09;
+    radial-gradient(60% 70% at 18% 20%, #2c4207 0%, transparent 70%),
+    radial-gradient(55% 60% at 85% 75%, #182452 0%, transparent 70%),
+    #050607;
 }
 
 * { box-sizing: border-box; }

@@ -130,3 +130,5 @@ The app only issues a read-only `GET /containers/json?all=1` request and does no
 ## Development
 
 Requires Node.js 20 or newer. `npm start` starts the dashboard; `npm test` runs the focused discovery tests. Set `DOCKER_SOCKET` to a Docker-compatible Unix socket path if needed.
+
+The interface self-hosts Cormorant Garamond and Roboto Mono. Their SIL Open Font License notices are included in `public/fonts/`.

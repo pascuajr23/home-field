@@ -94,11 +94,16 @@ test("serves discovered containers by making a read-only Docker API request", as
     assert.match(page.headers.get("content-security-policy"), /frame-ancestors 'none'/);
     assert.match(await page.text(), /Everything<br>running <em>together\.<\/em>/);
 
-    for (const logoPath of ["/logo-light.png", "/logo-dark.png"]) {
-      const logo = await fetch(`http://127.0.0.1:${address.port}${logoPath}`);
-      assert.equal(logo.status, 200);
-      assert.equal(logo.headers.get("content-type"), "image/png");
-      assert.ok((await logo.arrayBuffer()).byteLength > 0);
+    for (const [assetPath, contentType] of [
+      ["/logo-light.png", "image/png"],
+      ["/logo-dark.png", "image/png"],
+      ["/fonts/cormorant-garamond.woff2", "font/woff2"],
+      ["/fonts/roboto-mono.woff2", "font/woff2"],
+    ]) {
+      const asset = await fetch(`http://127.0.0.1:${address.port}${assetPath}`);
+      assert.equal(asset.status, 200);
+      assert.equal(asset.headers.get("content-type"), contentType);
+      assert.ok((await asset.arrayBuffer()).byteLength > 0);
     }
 
     const response = await fetch(`http://127.0.0.1:${address.port}/api/containers`);
