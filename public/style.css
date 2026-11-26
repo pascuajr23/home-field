@@ -270,6 +270,14 @@ main { padding: 0 16px; }
   letter-spacing: -.035em;
 }
 
+.toolbar-filters {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
 .search {
   display: flex;
   align-items: center;
@@ -286,6 +294,40 @@ main { padding: 0 16px; }
 .search input { width: 100%; min-width: 0; padding: 0; border: 0; outline: 0; background: transparent; font-size: 10px; }
 .search input::placeholder { color: var(--muted); opacity: .8; }
 .search input::-webkit-search-cancel-button { cursor: pointer; }
+.port-filter { display: inline-flex; align-items: center; gap: 8px; color: var(--muted); font-size: 8px; cursor: pointer; }
+.port-filter input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+.port-filter-track {
+  position: relative;
+  width: 31px;
+  height: 18px;
+  flex: none;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--cap);
+  transition: background-color .14s ease, border-color .14s ease;
+}
+.port-filter-track::after {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--cap-ink);
+  content: "";
+  transition: transform .14s ease, background-color .14s ease;
+}
+.port-filter input:checked + .port-filter-track { border-color: var(--key-edge); background: var(--key); }
+.port-filter input:checked + .port-filter-track::after { transform: translateX(13px); background: var(--key-ink); }
+.port-filter input:focus-visible + .port-filter-track { outline: 2px solid var(--green); outline-offset: 3px; }
 .app-groups { display: grid; gap: 22px; }
 
 .app-group {
@@ -424,7 +466,9 @@ a.app-card:hover, a.app-card:focus-visible {
   .content { padding-bottom: 48px; }
   .section-toolbar { align-items: stretch; flex-direction: column; gap: 16px; margin-bottom: 18px; }
   .section-toolbar h2 { font-size: 40px; }
+  .toolbar-filters { align-items: stretch; flex-direction: column; gap: 12px; }
   .search { width: 100%; }
+  .port-filter { align-self: flex-start; }
   .app-groups { gap: 14px; }
   .app-group { padding: 15px 11px 11px; border-radius: 17px; }
   .app-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }

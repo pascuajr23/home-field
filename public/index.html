@@ -52,14 +52,20 @@
             <p class="eyebrow">AUTOMATIC DISCOVERY</p>
             <h2>Your containers</h2>
           </div>
-          <label class="search">
-            <span class="sr-only">Filter containers</span>
-            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
-              <circle cx="10.8" cy="10.8" r="6.8"/>
-              <path d="m16 16 4.5 4.5"/>
-            </svg>
-            <input id="filter" type="search" placeholder="Find a container" autocomplete="off">
-          </label>
+          <div class="toolbar-filters">
+            <label class="search">
+              <span class="sr-only">Filter containers</span>
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+                <circle cx="10.8" cy="10.8" r="6.8"/>
+                <path d="m16 16 4.5 4.5"/>
+              </svg>
+              <input id="filter" type="search" placeholder="Find a container" autocomplete="off">
+            </label>
+            <label class="port-filter">
+              <input id="webui-filter" type="checkbox" aria-label="Web UI only">
+              <span class="port-filter-track" aria-hidden="true"></span>
+            </label>
+          </div>
         </div>
         <div id="app-groups" class="app-groups" aria-live="polite" aria-busy="true">
           <div class="message glass">Looking for Docker containers…</div>

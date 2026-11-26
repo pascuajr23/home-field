@@ -1,5 +1,6 @@
 const groupsElement = document.querySelector("#app-groups");
 const filterElement = document.querySelector("#filter");
+const webUiFilterElement = document.querySelector("#webui-filter");
 const stateElement = document.querySelector("#sync-state");
 const countElement = document.querySelector("#app-count");
 const runningElement = document.querySelector("#running-count");
@@ -71,9 +72,10 @@ function renderCard(container) {
 
 function render() {
   const query = filterElement.value.trim().toLowerCase();
-  const visible = containers.filter((container) =>
-    `${container.name} ${container.group} ${container.image}`.toLowerCase().includes(query),
-  );
+  const visible = containers.filter((container) => {
+    const matchesQuery = `${container.name} ${container.group} ${container.image}`.toLowerCase().includes(query);
+    return matchesQuery && (!webUiFilterElement.checked || appHref(container) !== null);
+  });
   const grouped = new Map();
   visible.forEach((container) => {
     if (!grouped.has(container.group)) grouped.set(container.group, []);
@@ -85,7 +87,9 @@ function render() {
     const empty = document.createElement("div");
     empty.className = "message glass";
     empty.textContent = containers.length
-      ? "No apps match your search."
+      ? webUiFilterElement.checked
+        ? "No Web UI apps match your filters."
+        : "No apps match your search."
       : "No Docker containers found yet.";
     groupsElement.append(empty);
     return;
@@ -144,6 +148,7 @@ async function refresh() {
 }
 
 filterElement.addEventListener("input", render);
+webUiFilterElement.addEventListener("change", render);
 document.addEventListener("visibilitychange", refresh);
 window.setInterval(refresh, refreshInterval);
 
