@@ -1,0 +1,19 @@
+services:
+  docker-field:
+    image: ghcr.io/YOUR_GITHUB_OWNER/YOUR_REPOSITORY:latest
+    pull_policy: always
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:3000:3000"
+    environment:
+      PORT: "3000"
+      DOCKER_SOCKET: /var/run/docker.sock
+    group_add:
+      - "${DOCKER_GID:-999}"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+    read_only: true
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL

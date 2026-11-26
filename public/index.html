@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <title>Docker Field</title>
+    <meta name="description" content="A live overview of the apps running in your Docker server.">
+    <link rel="stylesheet" href="/style.css">
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar glass">
+      <a class="wordmark" href="/" aria-label="Docker Field home"><span class="mark" aria-hidden="true">D</span><span>Docker Field</span></a>
+      <div class="topbar-actions">
+        <span class="sync-state" id="sync-state"><span class="status-dot" aria-hidden="true"></span> Connecting</span>
+        <button class="icon-button" id="theme-toggle" type="button" aria-label="Switch color theme" title="Switch color theme">◐</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="headline">
+        <p class="eyebrow">YOUR SERVER, IN ONE PLACE</p>
+        <h1 id="headline">Everything<br>running <em>together.</em></h1>
+        <p class="hero-copy">A live window into the apps your Docker engine is running.</p>
+        <div class="summary glass" aria-live="polite">
+          <span class="summary-number" id="app-count">—</span>
+          <span class="summary-label">containers discovered</span>
+          <span class="summary-divider" aria-hidden="true"></span>
+          <span class="summary-number running-number" id="running-count">—</span>
+          <span class="summary-label">running</span>
+        </div>
+      </section>
+
+      <section class="content" aria-label="Docker apps">
+        <div class="section-toolbar">
+          <div>
+            <p class="eyebrow">AUTOMATIC DISCOVERY</p>
+            <h2>Your apps</h2>
+          </div>
+          <label class="search">
+            <span class="sr-only">Filter apps</span>
+            <span aria-hidden="true">⌕</span>
+            <input id="filter" type="search" placeholder="Find an app" autocomplete="off">
+          </label>
+        </div>
+        <div id="app-groups" class="app-groups" aria-live="polite" aria-busy="true">
+          <div class="message glass">Looking for Docker containers…</div>
+        </div>
+        <p class="footer-note">Refreshes automatically while this page is open.</p>
+      </section>
+    </main>
+  </body>
+</html>
